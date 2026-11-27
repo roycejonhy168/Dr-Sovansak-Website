@@ -1,0 +1,120 @@
+/* ===== COLORS (change them here and the whole site updates) ===== */
+:root {
+  --navy: #2D2363;
+  --gold: #D4AF37;
+  --gold-soft: rgba(212, 175, 55, 0.72);
+  --gold-line: rgba(212, 175, 55, 0.25);
+  --gold-bg: rgba(212, 175, 55, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+body {
+  background: var(--navy);
+  color: var(--gold-soft);
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+h1, h2 { color: var(--gold); font-weight: 600; line-height: 1.2; }
+a { color: inherit; text-decoration: none; }
+
+.wrap { width: 90%; max-width: 1180px; margin: 0 auto; }
+section { padding: 6rem 0; }
+.alt { background: var(--gold-bg); }
+.title { font-size: 2.6rem; margin-bottom: 1.2rem; }
+p { margin-bottom: 1rem; }
+
+/* ===== MENU ===== */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; }
+nav.scrolled { background: var(--navy); border-bottom: 1px solid var(--gold-line); }
+.bar { display: flex; align-items: center; height: 76px; }
+.links { display: flex; gap: 1.8rem; list-style: none; }
+.links a { white-space: nowrap; font-size: 0.9rem; }
+.links a:hover { color: var(--gold); }
+
+.burger {
+  display: none;
+  background: none;
+  border: 1px solid var(--gold-line);
+  color: var(--gold);
+  width: 44px;
+  height: 44px;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+/* ===== SPEECH ===== */
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding-top: 5rem;
+}
+
+.hero h1 { font-size: 3.5rem; margin-bottom: 1.2rem; }
+
+.photo-circle {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  aspect-ratio: 0.78;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  overflow: hidden;
+}
+
+.photo-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ===== BIOGRAPHY SECTIONS ===== */
+.bio { max-width: 860px; }
+.bio h3 { color: var(--gold); font-size: 1.35rem; font-weight: 600; margin: 2rem 0 0.5rem; }
+.bio h4 { color: var(--gold); font-size: 1.1rem; font-weight: 500; margin: 1.4rem 0 0.3rem; }
+.tagline { color: var(--gold); font-size: 1.2rem; font-weight: 500; margin-bottom: 1.2rem; }
+.bio ul, .hero ul { margin: 0 0 1rem 1.3rem; }
+.bio li { margin-bottom: 0.3rem; }
+.bio li b, .bio strong { color: var(--gold); font-weight: 600; }
+
+/* full-width pictures (awards, clients) */
+.gallery { display: grid; gap: 1.2rem; margin-top: 2rem; }
+.gallery img { width: 100%; display: block; border: 1px solid var(--gold-line); }
+
+.message {
+  max-width: 860px;
+  margin-top: 4rem;
+  padding: 2rem;
+  border: 1px solid var(--gold-line);
+  background: var(--gold-bg);
+}
+.message h2 { font-size: 1.8rem; margin-bottom: 0.4rem; }
+.signature { color: var(--gold); font-weight: 600; }
+.note { font-style: italic; }
+
+footer { border-top: 1px solid var(--gold-line); padding: 2rem 0; text-align: center; }
+
+/* ===== PHONE LAYOUT ===== */
+@media (max-width: 900px) {
+  section { padding: 4rem 0; }
+  .hero { grid-template-columns: 1fr; }
+  .photo-circle { max-width: 280px; order: -1; }
+  .hero h1 { font-size: 2.5rem; }
+  .burger { display: block; }
+
+  .links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--navy);
+  }
+
+  .links.open { display: flex; }
+  .links a { display: block; padding: 1rem 1.5rem; }
+}
